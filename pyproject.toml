@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "d2l"
+version = "0.1.0"
+description = "Deep Learning with PyTorch"
+authors = ["Your Name <you@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+# 核心深度学习框架
+torch = "2.6.0"
+torchvision = "0.21.0"
+torchaudio = "2.6.0"
+# 深度学习库
+transformers = "^4.40.0"
+diffusers = "^0.29.0"
+# 交互式演示
+gradio = "^4.33.0"
+# 数据处理和数学库
+numpy = "^2.0.0"
+matplotlib = "^3.8.0"
+pandas = "^2.0.0"
+scipy = "^1.11.0"
+# 深度学习教学库
+d2l = "^1.0.0"
+# 实用工具
+tqdm = "^4.66.0"
+jupyter = "^1.0.0"
+# 实验跟踪（二选一或都选）
+tensorboard = "^2.16.0"
+wandb = "^0.17.0"
+
+[tool.poetry.dev-dependencies]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
