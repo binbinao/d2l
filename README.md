@@ -1,145 +1,110 @@
-# D2L深度学习开发环境
+# D2L 深度学习开发环境
 
-## 环境适配完成状态 ✅
+《动手学深度学习》（Dive into Deep Learning）中文版 PyTorch 实现的学习与实践环境。
 
-您的`.venv`虚拟环境已经成功适配并配置完毕，所有深度学习依赖都已正确安装和兼容。
+## 环境概览
 
-## 核心依赖版本
+| 组件 | 版本 |
+|---|---|
+| Python | 3.13.5 |
+| PyTorch | 2.6.0 |
+| torchvision | 0.21.0 |
+| torchaudio | 2.6.0 |
+| d2l | 1.0.3（`--no-deps` 安装，兼容 Python 3.13） |
+| numpy | 2.3.5 |
+| transformers | 4.57.3 |
+| diffusers | 0.36.0 |
+| gradio | 6.1.0 |
+| tensorboard | 2.20.0 |
+| wandb | 0.23.1 |
 
-| 库 | 版本 | 状态 |
+包管理使用 Poetry，依赖声明于 `pyproject.toml`。
+
+## 项目结构
+
+```
+d2l/
+├── d2l_zh/          # D2L 中文教材 notebooks（前置3 + 正文16章 + 参考文献）
+├── .venv/           # Python 虚拟环境（gitignore）
+├── cnn_example.ipynb
+├── pyproject.toml
+├── .gitignore
+└── README.md
+```
+
+### 教材章节（d2l_zh/）
+
+前置部分（无章号）：
+
+| 目录 | 内容 |
+|---|---|
+| `chapter_preface/` | 前言 |
+| `chapter_installation/` | 安装与配置 |
+| `chapter_notation/` | 数学符号说明 |
+
+正文（第 1–16 章）：
+
+| 章号 | 目录 | 内容 |
 |---|---|---|
-| **Python** | 3.13.5 | ✅ 已适配 |
-| **PyTorch** | 2.6.0 | ✅ 已适配 |
-| **torchvision** | 0.21.0 | ✅ 已适配 |
-| **torchaudio** | 2.6.0 | ✅ 已适配 |
-| **d2l** | 1.0.3 | ✅ 已适配（兼容Python 3.13） |
-| **numpy** | 2.3.5 | ✅ 已适配（支持Python 3.13） |
-| **transformers** | 4.57.3 | ✅ 已安装 |
-| **diffusers** | 0.36.0 | ✅ 已安装 |
-| **gradio** | 6.1.0 | ✅ 已安装 |
-| **tensorboard** | 2.20.0 | ✅ 实验跟踪工具 |
-| **wandb** | 0.23.1 | ✅ 实验跟踪工具 |
+| 1 | `01_chapter_introduction/` | 引言 |
+| 2 | `02_chapter_preliminaries/` | 预备知识（张量、线性代数、微积分、概率） |
+| 3 | `03_chapter_linear-networks/` | 线性神经网络（线性/softmax 回归） |
+| 4 | `04_chapter_multilayer-perceptrons/` | 多层感知机 |
+| 5 | `05_chapter_deep-learning-computation/` | 深度学习计算（模型构建、参数、GPU） |
+| 6 | `06_chapter_convolutional-neural-networks/` | CNN 基础 |
+| 7 | `07_chapter_convolutional-modern/` | 现代 CNN（AlexNet、VGG、ResNet 等） |
+| 8 | `08_chapter_recurrent-neural-networks/` | RNN 基礎 |
+| 9 | `09_chapter_recurrent-modern/` | 现代 RNN（GRU、LSTM、Seq2Seq） |
+| 10 | `10_chapter_attention-mechanisms/` | 注意力机制与 Transformer |
+| 11 | `11_chapter_optimization/` | 优化算法（SGD、Adam、学习率调度） |
+| 12 | `12_chapter_computational-performance/` | 计算性能（多 GPU、并行） |
+| 13 | `13_chapter_computer-vision/` | 计算机视觉（目标检测、分割、风格迁移） |
+| 14 | `14_chapter_natural-language-processing-pretraining/` | NLP 预训练（Word2Vec、BERT） |
+| 15 | `15_chapter_natural-language-processing-applications/` | NLP 应用 |
+| 16 | `16_chapter_appendix-tools-for-deep-learning/` | 工具附录 |
 
-## 适配问题解决记录
+附：`chapter_references/` 为参考文献。
 
-### 已解决的问题
+## 学习路径
 
-1. **numpy构建失败**
-   - **问题**: 安装d2l时numpy 1.23.5构建失败，因为Python 3.13移除了distutils模块
-   - **解决方案**: 已安装兼容的numpy 2.3.5版本，并使用`--no-deps`参数安装d2l
+教材按渐进式设计，建议按章节顺序学习：
 
-2. **依赖版本冲突**
-   - **问题**: d2l 1.0.3依赖较老的包版本
-   - **解决方案**: 手动安装兼容的现代版本，并在`pyproject.toml`中声明
-
-### 测试验证
-
-所有核心功能已通过测试：
-- ✅ PyTorch神经网络构建和前向/反向传播
-- ✅ NumPy数组操作和Matplotlib绘图
-- ✅ d2l数据加载和工具函数
-- ✅ Transformers分词和模型加载
-- ✅ 环境完整性和兼容性
+| 阶段 | 章号 | 重点 |
+|---|---|---|
+| 基础 | 1–5 | 张量操作、线性/softmax 回归、MLP、模型构建与参数管理 |
+| 核心模型 | 6–10 | CNN/RNN 从零实现到现代架构，注意力机制与 Transformer |
+| 优化与实践 | 11–13 | 优化算法、多 GPU 并行、计算机视觉应用 |
+| NLP 应用 | 14–15 | Word2Vec/BERT 预训练，到情感分析、自然语言推理 |
 
 ## 快速开始
 
-### 激活虚拟环境
 ```bash
 cd /Users/duobinji/Documents/GitHub/d2l
 source .venv/bin/activate
-```
 
-### 验证环境
-```bash
-python test_env.py
-```
+# 安装依赖（如需要）
+poetry install          # 或 pip install -e .
 
-### 安装缺失依赖
-```bash
-# 使用Poetry（推荐）
-poetry install
-
-# 或使用pip
-pip install -e .
-```
-
-## 深度学习开发工作流程
-
-### 1. 项目结构
-```
-d2l/
-├── .venv/                 # 虚拟环境
-├── pyproject.toml        # 依赖配置
-├── test_env.py           # 环境测试脚本
-├── test_plot.png         # 测试生成的图像
-└── README.md            # 项目文档
-```
-
-### 2. 常用命令
-
-```bash
-# 进入项目目录
-cd /Users/duobinji/Documents/GitHub/d2l
-
-# 激活虚拟环境
-source .venv/bin/activate
-
-# 运行Jupyter Notebook
+# 启动 Jupyter Notebook
 jupyter notebook
 
-# 启动TensorBoard
+# 实验跟踪
 tensorboard --logdir=logs
-
-# 登录WandB
 wandb login
 ```
 
-### 3. 开发建议
+## 适配问题解决记录
 
-1. **使用虚拟环境**: 始终在`.venv`环境中工作
-2. **依赖管理**: 使用`pyproject.toml`记录所有依赖
-3. **实验跟踪**: 使用TensorBoard或WandB记录实验
-4. **代码规范**: 遵循PEP 8，使用类型注解
+1. **numpy 构建失败** — Python 3.13 移除 `distutils`，d2l 1.0.3 依赖的 numpy 1.23.5 无法构建。已升级到 numpy 2.3.5 并用 `--no-deps` 安装 d2l。
+2. **依赖版本冲突** — d2l 1.0.3 依赖较旧版本，已在 `pyproject.toml` 中声明兼容的现代版本。
 
-## 故障排除
+## 开发建议
 
-### Matplotlib中文字体警告
-如果您需要显示中文，安装中文字体：
-```bash
-# 安装中文字体（macOS）
-brew install fontconfig
-fc-list :lang=zh
-```
-
-或者在代码中设置：
-```python
-import matplotlib
-matplotlib.rcParams['font.sans-serif'] = ['Arial Unicode MS', 'SimHei']
-matplotlib.rcParams['axes.unicode_minus'] = False
-```
-
-### GPU支持
-当前环境未检测到CUDA。如需GPU支持：
-1. 安装NVIDIA驱动和CUDA工具包
-2. 安装对应版本的PyTorch：
-```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-```
-
-## 下一步建议
-
-1. **学习资源**: 使用d2l教材开始深度学习学习
-2. **项目实践**: 从简单的图像分类项目开始
-3. **框架深入**: 探索Transformers和Diffusers库
-4. **实验管理**: 配置WandB进行实验跟踪
+1. **虚拟环境**：始终在 `.venv` 中工作
+2. **依赖管理**：用 `pyproject.toml` 记录依赖
+3. **实验跟踪**：TensorBoard 或 WandB
+4. **代码规范**：遵循 PEP 8，使用类型注解
 
 ## 许可证
 
-本项目配置遵循MIT许可证。所有使用的库遵循各自的许可证。
-
----
-
-**环境适配完成时间**: 2025年12月13日  
-**Python版本**: 3.13.5  
-**深度学习框架**: PyTorch 2.6.0
-```
+MIT。所使用的第三方库遵循各自许可证。
